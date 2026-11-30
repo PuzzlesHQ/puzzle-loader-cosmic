@@ -37,7 +37,7 @@
   ],
   "depends": {
     "puzzle-loader-core": ">=1.4.7-alpha || 0.0.0-alpha || 69.69.69-alpha",
-    "cosmic-reach": ">=0.6.5"
+    "cosmic-reach": ">=0.6.0"
   },
   "access-writers": [
     "puzzle-loader-cosmic.manipulator"
