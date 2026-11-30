@@ -3,6 +3,7 @@ package dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.model.BlockModelGenerator;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.state.State;
 import dev.puzzleshq.puzzleloader.loader.util.ReflectionUtil;
+import finalforeach.cosmicreach.blocks.Block;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModel;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModelJson;
 import finalforeach.cosmicreach.util.Identifier;
@@ -98,7 +99,7 @@ public class ClientSidedModelLoader implements ISidedModelLoader {
 
         try {
             String jsonStr = GameAssetLoader.loadAsset(Identifier.of(modelName)).readString();
-            BlockModelJson model = (BlockModelJson) fromJson(false, jsonStr, rotation);
+            BlockModelJson model = (BlockModelJson) fromJson(rotateTopBottom, jsonStr, rotation);
 
             CLIENT_MODEL_CACHE.put(key, model);
             return model;
@@ -113,8 +114,7 @@ public class ClientSidedModelLoader implements ISidedModelLoader {
         if (CLIENT_MODEL_CACHE.containsKey(key) && !override) return CLIENT_MODEL_CACHE.get(key);
 
         try {
-            BlockModelJson model = (BlockModelJson) ReflectionUtil.getMethod(BlockModelJson.class, "fromJson", String.class, int.class, int.class, int.class, boolean.class)
-                    .invoke(null, modelJson, (int) rotation[0], (int) rotation[1], (int) rotation[2], rotateTopBottom);
+            BlockModelJson model = (BlockModelJson) fromJson(rotateTopBottom, modelJson, rotation);
 
             CLIENT_MODEL_CACHE.put(key, model);
             return model;

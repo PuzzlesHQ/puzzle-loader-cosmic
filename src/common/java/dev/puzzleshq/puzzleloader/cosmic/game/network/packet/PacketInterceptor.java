@@ -1,6 +1,5 @@
 package dev.puzzleshq.puzzleloader.cosmic.game.network.packet;
 
-import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntMap;
 import com.badlogic.gdx.utils.ObjectIntMap;
 import com.badlogic.gdx.utils.ObjectMap;
@@ -21,8 +20,8 @@ import finalforeach.cosmicreach.util.logging.AnsiColours;
 import io.netty.util.collection.IntObjectHashMap;
 import io.netty.util.collection.IntObjectMap;
 import net.neoforged.bus.api.SubscribeEvent;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -36,7 +35,7 @@ public class PacketInterceptor {
     public static final int PUZZLE_PACKET_RANGE_FIRST = 9000;
     public static final int PUZZLE_PACKET_RANGE_LAST = 9999;
 
-    public static Logger LOGGER = LogManager.getLogger("PacketInterceptor");
+    public static Logger LOGGER = LoggerFactory.getLogger("PacketInterceptor");
 
     public static int INTERCEPTED_PACKET_COUNT = 0;
     public static PacketInterceptor INSTANCE;

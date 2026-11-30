@@ -25,8 +25,8 @@ String envRepo = System.getenv("MAVEN_REPO");
 String mavenRepo = envRepo != null ? envRepo : "releases";
 
 java {
-    sourceCompatibility = '24'
-    targetCompatibility = '24'
+    sourceCompatibility = '25'
+    targetCompatibility = '25'
 }
 
 repositories {
@@ -106,6 +106,8 @@ dependencies {
 
     cosmicReach("finalforeach:cosmic-reach:${cosmic_reach_version}")
     puzzleLoader("dev.puzzleshq:puzzle-loader-core:${puzzle_core_version}")
+
+    allImpl("org.apache.logging.log4j:log4j-to-slf4j:2.26.1")
 
     // just for dependencies.json
     clientDependency "dev.puzzleshq:puzzle-loader-core:${puzzle_core_version}:client"

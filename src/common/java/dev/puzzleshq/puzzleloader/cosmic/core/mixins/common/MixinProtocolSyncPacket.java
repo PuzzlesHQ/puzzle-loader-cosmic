@@ -10,7 +10,6 @@ import finalforeach.cosmicreach.networking.packets.meta.ProtocolSyncPacket;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.util.collection.IntObjectMap;
-import org.apache.logging.log4j.Level;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -121,10 +120,10 @@ public abstract class MixinProtocolSyncPacket extends GamePacket {
     @Inject(method = "handle", at = @At("TAIL"))
     private void handlePacket(NetworkIdentity identity, ChannelHandlerContext ctx, CallbackInfo ci) {
         if (identity.isClient()) {
-            PacketInterceptor.LOGGER.log(Level.INFO, "Joined \"{}\" Server", puzzle_loader$client_name);
+            PacketInterceptor.LOGGER.info("Joined \"{}\" Server", puzzle_loader$client_name);
             return;
         }
-        PacketInterceptor.LOGGER.log(Level.INFO, "\"{}\" Client Joined", puzzle_loader$client_name);
+        PacketInterceptor.LOGGER.info("\"{}\" Client Joined", puzzle_loader$client_name);
         ((IServerIdentity)identity).setModdedState(
                 puzzle_loader$client_name,
                 puzzle_loader_cosmic$is_modded
