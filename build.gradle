@@ -108,6 +108,7 @@ dependencies {
     puzzleLoader("dev.puzzleshq:puzzle-loader-core:${puzzle_core_version}")
 
     allImpl("org.apache.logging.log4j:log4j-to-slf4j:2.26.1")
+    allImpl("org.apache.logging.log4j:log4j-api:2.26.1")
 
     // just for dependencies.json
     clientDependency "dev.puzzleshq:puzzle-loader-core:${puzzle_core_version}:client"
