@@ -246,6 +246,7 @@ static def add(String side, JsonObject o, Configuration configuration, String ty
     if (o.get(side) == null) array = new JsonArray()
     else array = o.get(side).asArray()
 
+    def set = array.toSet()
     for (final def dep in configuration.allDependencies) {
         JsonObject object = new JsonObject();
 
@@ -258,9 +259,10 @@ static def add(String side, JsonObject o, Configuration configuration, String ty
             object.add("type", "compileOnly");
         else
             object.add("type", type);
-        array.add(object)
+        if (!set.contains(object))
+            array.add(object)
     }
-    o.add(side, array)
+    if (o.get(side) == null) o.add(side, array)
 }
 
 tasks.register("mkDeps") {
