@@ -6,8 +6,8 @@ import com.badlogic.gdx.graphics.Texture;
 import de.pottgames.tuningfork.*;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.connected.ClientSidedBlockConnector;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.connected.ISidedBlockConnector;
-import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ClientSidedModelLoader;
-import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedModelLoader;
+import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ClientBlockModelLoader;
+import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedBlockModelLoader;
 import dev.puzzleshq.puzzleloader.cosmic.game.util.IndependentAssetLoader;
 import dev.puzzleshq.puzzleloader.loader.LoaderConfig;
 import dev.puzzleshq.puzzleloader.loader.mod.entrypoint.client.ClientModInit;
@@ -37,8 +37,8 @@ public class ClientPuzzle implements ClientPreModInit, ClientModInit, ClientPost
 
     @Override
     public void onClientPreInit() {
-        ISidedModelLoader.CONTEXTUAL_INSTANCE.set(new ClientSidedModelLoader());
-        ISidedBlockConnector.CONTEXTUAL_INSTANCE.set(new ClientSidedBlockConnector());
+        ISidedBlockConnector.INTERNAL.set(new ClientSidedBlockConnector());
+        ISidedBlockModelLoader.INTERNAL.set(new ClientBlockModelLoader());
 
         IndependentAssetLoader.registerLoadingMethod(Pixmap.class, (handle) -> {
             byte[] bytes = handle.getHandle().getBytes();

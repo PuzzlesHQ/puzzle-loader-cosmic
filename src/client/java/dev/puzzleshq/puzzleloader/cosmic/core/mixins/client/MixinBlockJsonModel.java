@@ -1,16 +1,19 @@
 package dev.puzzleshq.puzzleloader.cosmic.core.mixins.client;
 
-import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedModelLoader;
+import com.badlogic.gdx.utils.OrderedMap;
+import com.llamalad7.mixinextras.sugar.Local;
+import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ClientBlockModelLoader;
+import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedBlockModelLoader;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModelJson;
+import finalforeach.cosmicreach.rendering.blockmodels.BlockModelJsonTexture;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BlockModelJson.class)
 public class MixinBlockJsonModel {
-
-    @Unique
-    private static final float[] puzzle_loader_cosmic$xyz = new float[3];
 
     /**
      * @author Mr_Zombii
@@ -18,10 +21,8 @@ public class MixinBlockJsonModel {
      */
     @Overwrite
     public static BlockModelJson getInstance(String modelName, int rotX, int rotY, int rotZ) {
-        puzzle_loader_cosmic$xyz[0] = rotX;
-        puzzle_loader_cosmic$xyz[1] = rotY;
-        puzzle_loader_cosmic$xyz[2] = rotZ;
-        return (BlockModelJson) ISidedModelLoader.getInstance().loadModel(modelName, puzzle_loader_cosmic$xyz);
+        return (BlockModelJson) ISidedBlockModelLoader.getInstance()
+                .load(modelName, rotX, rotY, rotZ, false, false);
     }
 
     /**
@@ -30,10 +31,25 @@ public class MixinBlockJsonModel {
      */
     @Overwrite
     public static BlockModelJson getInstance(String modelName, int rotX, int rotY, int rotZ, boolean rotateTopBottom) {
-        puzzle_loader_cosmic$xyz[0] = rotX;
-        puzzle_loader_cosmic$xyz[1] = rotY;
-        puzzle_loader_cosmic$xyz[2] = rotZ;
-        return (BlockModelJson) ISidedModelLoader.getInstance().loadModel(rotateTopBottom, modelName, puzzle_loader_cosmic$xyz, false);
+        return (BlockModelJson) ISidedBlockModelLoader.getInstance()
+                .load(modelName, rotX, rotY, rotZ, rotateTopBottom, false);
+    }
+
+    /**
+     * @author Mr_Zombii
+     * @reason Re-route Block Model Loading
+     */
+    @Overwrite
+    public static BlockModelJson getInstance(String modelName, float[] rotation, boolean rotateTopBottom) {
+        return (BlockModelJson) ISidedBlockModelLoader.getInstance()
+                .load(
+                        modelName,
+                        (int)rotation[0],
+                        (int)rotation[1],
+                        (int)rotation[2],
+                        rotateTopBottom,
+                        false
+                );
     }
 
     /**
@@ -42,7 +58,15 @@ public class MixinBlockJsonModel {
      */
     @Overwrite
     public static BlockModelJson getInstance(String modelName, float[] rotation) {
-        return (BlockModelJson) ISidedModelLoader.getInstance().loadModel(modelName, rotation);
+        return (BlockModelJson) ISidedBlockModelLoader.getInstance()
+                .load(
+                        modelName,
+                        (int)rotation[0],
+                        (int)rotation[1],
+                        (int)rotation[2],
+                        false,
+                        false
+                );
     }
 
     /**
@@ -51,8 +75,54 @@ public class MixinBlockJsonModel {
      */
     @Overwrite
     public static BlockModelJson getInstanceFromJsonStr(String modelName, String modelJson, float[] rotation) {
-        return (BlockModelJson) ISidedModelLoader.getInstance().loadModel(modelName, modelJson, rotation);
+        return (BlockModelJson) ISidedBlockModelLoader.getInstance()
+                .load(
+                        modelName,
+                        modelJson,
+                        (int)rotation[0],
+                        (int)rotation[1],
+                        (int)rotation[2],
+                        false,
+                        false
+                );
     }
 
+    /**
+     * @author Mr_Zombii
+     * @reason Re-route Block Model Loading
+     */
+    @Overwrite
+    public static BlockModelJson getInstanceFromJsonStr(String modelName, String modelJson, float[] rotation, boolean rotateTopBottom) {
+        return (BlockModelJson) ISidedBlockModelLoader.getInstance()
+                .load(
+                        modelName,
+                        modelJson,
+                        (int)rotation[0],
+                        (int)rotation[1],
+                        (int)rotation[2],
+                        rotateTopBottom,
+                        false
+                );
+    }
+
+    @Inject(method = "getInstanceFromParent", at = @At(value = "INVOKE", shift = At.Shift.BEFORE, target = "Ljava/util/Map;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"))
+    private static void getInstanceFromParentPut(
+            String modelName,
+            String parentModelName,
+            OrderedMap<String, BlockModelJsonTexture> parentTextures,
+            float[] rotation,
+            boolean rotateTopBottom,
+            CallbackInfoReturnable<BlockModelJson> cir,
+            @Local(name = "b") BlockModelJson b
+    ) {
+        ((ClientBlockModelLoader) ISidedBlockModelLoader.getInstance())
+                .modelCache.put(new ISidedBlockModelLoader.ModelKey(
+                        modelName,
+                        (int) rotation[0],
+                        (int) rotation[1],
+                        (int) rotation[2],
+                        rotateTopBottom
+                ), b);
+    }
 
 }

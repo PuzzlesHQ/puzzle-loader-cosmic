@@ -87,9 +87,9 @@ public class BlockLoader {
 
         if (modelGenerators != null) {
             for (BlockModelGenerator modelGenerator : modelGenerators) {
-                ISidedModelLoader loader = ISidedModelLoader.getInstance();
+                ISidedBlockModelLoader loader = ISidedBlockModelLoader.getInstance();
 
-                loader.loadModel(modelGenerator, true);
+                loader.loadForAllRotations(modelGenerator, false, true);
             }
         }
 

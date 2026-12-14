@@ -94,6 +94,7 @@ public class BlockModelGenerator {
 
     public JsonObject toJson() {
         JsonObject modelJson = new JsonObject();
+        modelJson.set("cullsSelf", canCullSelf);
 
         JsonObject textures = new JsonObject();
         if (parentModel != null) modelJson.add("parent", parentModel);
@@ -128,7 +129,6 @@ public class BlockModelGenerator {
     public String toString() {
         return toJson().toString(Stringify.FORMATTED);
     }
-
 
     public void setName(String s) {
         this.name = s;

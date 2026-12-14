@@ -10,10 +10,10 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public interface ISidedBlockConnector {
 
-    AtomicReference<ISidedBlockConnector> CONTEXTUAL_INSTANCE = new AtomicReference<>();
+    AtomicReference<ISidedBlockConnector> INTERNAL = new AtomicReference<>();
 
     static ISidedBlockConnector getInstance() {
-        return CONTEXTUAL_INSTANCE.get();
+        return INTERNAL.get();
     }
 
     void registerAsConnectedBlock(Block block, ConnectorFunction function);

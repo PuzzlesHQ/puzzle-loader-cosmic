@@ -8,11 +8,10 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public interface ISidedModelLoader {
 
-    AtomicReference<ISidedModelLoader> CONTEXTUAL_INSTANCE = new AtomicReference<>();
     float[] DEFAULT_ROTATION = new float[]{0, 0, 0};
 
     static ISidedModelLoader getInstance() {
-        return CONTEXTUAL_INSTANCE.get();
+        return SidedModelLoaderAdapter.INSTANCE;
     }
 
     default boolean hasModel(String name) {

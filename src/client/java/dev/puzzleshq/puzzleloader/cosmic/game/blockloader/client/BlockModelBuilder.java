@@ -8,7 +8,7 @@ import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.model.Block
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.model.ModelCuboid;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.model.ModelFace;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.model.ModelTexture;
-import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedModelLoader;
+import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedBlockModelLoader;
 import dev.puzzleshq.puzzleloader.loader.util.ReflectionUtil;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModelJson;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModelJsonCuboid;
@@ -55,7 +55,7 @@ public class BlockModelBuilder {
             addCuboid(cuboid);
         }
         if (generator.parentModel != null) {
-            BlockModelJson parent = (BlockModelJson) ISidedModelLoader.getInstance().loadModel(generator.parentModel);
+            BlockModelJson parent = (BlockModelJson) ISidedBlockModelLoader.getInstance().load(generator.parentModel, 0, 0, 0, false, false);
 
             if (parent.getTextures() != null) {
                 for (ObjectMap.Entry<String, BlockModelJsonTexture> entry : parent.getTextures().entries()) {

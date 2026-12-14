@@ -7,7 +7,7 @@ import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.model.Model
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.model.ModelFace;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.model.ModelTexture;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.generation.state.State;
-import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedModelLoader;
+import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedBlockModelLoader;
 import finalforeach.cosmicreach.blocks.BlockState;
 import finalforeach.cosmicreach.rendering.IMeshData;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModel;
@@ -64,8 +64,8 @@ public abstract class AbstractConnectorFunction implements ISidedBlockConnector.
         modelGenerator = new BlockModelGenerator(parentModelName, defaultModelName);
         modelGenerator.createCuboid(Vector3.Zero, 16, 16, 16).setTextureIds("x0");
 
-        ISidedModelLoader.getInstance().loadModel(parentModelGenerator, ISidedModelLoader.DEFAULT_ROTATION);
-        ISidedModelLoader.getInstance().loadModel(modelGenerator, ISidedModelLoader.DEFAULT_ROTATION);
+        ISidedBlockModelLoader.getInstance().load(parentModelGenerator, 0, 0, 0, false, false);
+        ISidedBlockModelLoader.getInstance().load(modelGenerator, 0, 0, 0, false, false);
 
         connectedModelGenerator = new BlockModelGenerator(parentModelName, "temp");
         connectedModelGenerator.createCuboid(Vector3.Zero, 16, 16, 16);
@@ -107,10 +107,7 @@ public abstract class AbstractConnectorFunction implements ISidedBlockConnector.
 
         connectedModelGenerator.setName(modelName);
 
-        (ISidedModelLoader.getInstance()).loadModel(
-                connectedModelGenerator,
-                State.DEFAULT_ROTATION
-        );
+        ISidedBlockModelLoader.getInstance().load(connectedModelGenerator, 0, 0, 0, false, false);
     }
 
     private String createModelName(Direction direction, int i) {
@@ -174,7 +171,7 @@ public abstract class AbstractConnectorFunction implements ISidedBlockConnector.
     public void meshFace(Direction direction, int v, IMeshData meshData, int x, int y, int z, int opaqueBitmask, short[] blockLightLevels, int[] skyLightLevels) {
         if (v == emptyFace && shouldCullClearFace) return;
 
-        BlockModel model = ISidedModelLoader.getInstance().loadModel(createModelName(direction, v));
+        BlockModel model =  ISidedBlockModelLoader.getInstance().load(createModelName(direction, v), 0, 0, 0, false, false);
 
         model.addVertices(meshData, x, y, z, opaqueBitmask, blockLightLevels, skyLightLevels);
     }

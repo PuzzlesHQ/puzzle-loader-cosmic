@@ -7,9 +7,11 @@ import dev.puzzleshq.puzzleloader.cosmic.game.events.block.EventModBlockRegister
 import dev.puzzleshq.puzzleloader.cosmic.game.events.net.EventRegisterPacket;
 import dev.puzzleshq.puzzleloader.cosmic.game.network.packet.packets.PacketModListExchange;
 import dev.puzzleshq.puzzleloader.loader.LoaderConfig;
+import dev.puzzleshq.puzzleloader.loader.launch.Piece;
 import dev.puzzleshq.puzzleloader.loader.mod.entrypoint.common.ModInit;
 import dev.puzzleshq.puzzleloader.loader.mod.entrypoint.common.PostModInit;
 import dev.puzzleshq.puzzleloader.loader.mod.entrypoint.common.PreModInit;
+import dev.puzzleshq.puzzleloader.loader.util.ModFinder;
 import finalforeach.cosmicreach.util.SaveLocation;
 import joptsimple.OptionParser;
 import joptsimple.OptionSet;
@@ -35,9 +37,11 @@ public class CommonPuzzle implements PreModInit, ModInit, PostModInit {
 
     @SubscribeEvent
     public void register(EventModBlockRegister event) {
-//        event.register(new AprilFoolsRedStoneModBlock());
-//        event.register(new AprilFoolsForeshadowingModBlock());
-//        event.register(new ExampleConnectedBlock());
+        if (ModFinder.getMod("puzzle-loader-cosmic").getVersionStr().equals("69.69.69-alpha")) {
+            event.register(new AprilFoolsRedStoneModBlock());
+            event.register(new AprilFoolsForeshadowingModBlock());
+            event.register(new ExampleConnectedBlock());
+        }
     }
 
     @SubscribeEvent
