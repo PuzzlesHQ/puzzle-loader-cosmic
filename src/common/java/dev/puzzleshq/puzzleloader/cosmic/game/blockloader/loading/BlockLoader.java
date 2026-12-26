@@ -15,10 +15,8 @@ import dev.puzzleshq.puzzleloader.cosmic.game.util.ImmutableMapWrapper;
 import finalforeach.cosmicreach.blocks.Block;
 import finalforeach.cosmicreach.blocks.BlockState;
 import finalforeach.cosmicreach.gameevents.blockevents.BlockEvents;
-import finalforeach.cosmicreach.util.GameTag;
 import finalforeach.cosmicreach.util.GameTagList;
-import finalforeach.cosmicreach.util.logging.Logger;
-import finalforeach.cosmicreach.util.logging.LoggerLevel;
+import finalforeach.cosmicreach.util.tags.GameTag;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
