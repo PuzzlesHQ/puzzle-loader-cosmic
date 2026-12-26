@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 @Experimental
+@Deprecated(forRemoval = true)
 @Note("This implementation may change between versions due to this heavily using reflection and due it poking into the BlockModelJson class's internals, its recommended to use the generator itself without this class.")
 public class BlockModelBuilder {
 

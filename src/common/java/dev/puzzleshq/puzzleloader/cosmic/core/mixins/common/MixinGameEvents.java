@@ -15,18 +15,12 @@ import static finalforeach.cosmicreach.gameevents.GameEvents.JSON;
 @Mixin(GameEvents.class)
 public class MixinGameEvents {
 
-    private static boolean wasntInitialized = true;
-
     /**
      * @author Mr-Zombii
      * @reason Allow modification of BlockEvents
      */
     @Overwrite
     public static <G extends GameEvents<?, ?>> G loadGameEventsFromAsset(Class<? extends G> clazz, FileHandle asset) {
-        if (wasntInitialized) {
-            BlockEvents.registerBlockEventAction(InjectedBlockAction.class);
-            wasntInitialized = false;
-        }
         try {
             String jsonStr = asset.readString();
             if (clazz == BlockEvents.class) {

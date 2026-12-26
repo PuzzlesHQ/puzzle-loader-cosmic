@@ -21,4 +21,8 @@ public class InjectedBlockAction implements IBlockAction {
         CONSUMER_MAP.get(injected_method_id).accept(blockEventArgs);
     }
 
+    @Override
+    public String getActionId() {
+        return "puzzle:injected_method";
+    }
 }

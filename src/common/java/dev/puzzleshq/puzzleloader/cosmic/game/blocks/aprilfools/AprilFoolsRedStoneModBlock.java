@@ -25,6 +25,7 @@ public class AprilFoolsRedStoneModBlock extends AbstractModBlock {
         modelGenerator.addTexture("top", Identifier.of("puzzle-loader-cosmic", "textures/blocks/red_stone_block.png"));
         modelGenerator.addTexture("bottom", Identifier.of("puzzle-loader-cosmic", "textures/blocks/red_stone_block.png"));
         modelGenerator.addTexture("side", Identifier.of("puzzle-loader-cosmic", "textures/blocks/red_stone_block.png"));
+        modelGenerator.addTexture("stair_side", Identifier.of("puzzle-loader-cosmic", "textures/blocks/red_stone_block.png"));
 
         ModelCuboid cuboid = modelGenerator.createCuboid(Vector3.Zero, 16, 16, 16);
         cuboid.setTextureIds("top", "bottom", "side");
