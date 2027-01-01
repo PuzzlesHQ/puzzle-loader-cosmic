@@ -1,7 +1,7 @@
 {
 	"latest": {
-		"*": "1.8.1-alpha",
-		"alpha": "1.8.1-alpha"
+		"*": "1.8.2-alpha",
+		"alpha": "1.8.2-alpha"
 	},
 	"existing-phases": [
 		"alpha"
@@ -386,6 +386,16 @@
 			"maven-puzzle": "dev.puzzleshq:puzzle-loader-cosmic:1.8.1-alpha",
 			"maven-jitpack": "com.github.PuzzlesHQ:puzzle-loader-cosmic:1.8.1-alpha",
 			"dependencies": "https://github.com/PuzzlesHQ/puzzle-loader-cosmic/releases/download/1.8.1-alpha/dependencies.json"
+		},
+		"1.8.2-alpha": {
+			"epoch": 1798771912,
+			"date": "2027/01/01T02:51:52",
+			"id": "1.8.2-alpha",
+			"phase": "alpha",
+			"maven-central": "dev.puzzleshq:puzzle-loader-cosmic:1.8.2-alpha",
+			"maven-puzzle": "dev.puzzleshq:puzzle-loader-cosmic:1.8.2-alpha",
+			"maven-jitpack": "com.github.PuzzlesHQ:puzzle-loader-cosmic:1.8.2-alpha",
+			"dependencies": "https://github.com/PuzzlesHQ/puzzle-loader-cosmic/releases/download/1.8.2-alpha/dependencies.json"
 		}
 	}
 }
