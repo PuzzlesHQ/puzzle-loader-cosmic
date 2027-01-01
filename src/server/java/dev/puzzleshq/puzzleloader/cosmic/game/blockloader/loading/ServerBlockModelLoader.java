@@ -1,6 +1,7 @@
 package dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading;
 
 import com.badlogic.gdx.utils.GdxRuntimeException;
+import dev.puzzleshq.annotation.Internal;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModel;
 import finalforeach.cosmicreach.rendering.blockmodels.DummyBlockModel;
 import finalforeach.cosmicreach.util.Identifier;
@@ -12,6 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
+@Internal
 public class ServerBlockModelLoader implements ISidedBlockModelLoader {
 
     public final Map<ModelKey, BlockModel> modelCache = new ConcurrentHashMap<>();
@@ -49,6 +51,11 @@ public class ServerBlockModelLoader implements ISidedBlockModelLoader {
         return model;
     }
 
+    @Override
+    public void setModelByKey(ModelKey key, BlockModel model) {
+        modelCache.put(key, model);
+    }
+
     private final Method fromJson;
     {
         try {
@@ -72,4 +79,8 @@ public class ServerBlockModelLoader implements ISidedBlockModelLoader {
         }
     }
 
+    @Override
+    public BlockModel getByKey(ModelKey key) {
+        return modelCache.getOrDefault(key, load(ISidedBlockModelLoader.ERROR_BLOCK_MODEL, key.x(), key.y(), key.z(), key.rotateXYFaceUVsByZ(), false));
+    }
 }

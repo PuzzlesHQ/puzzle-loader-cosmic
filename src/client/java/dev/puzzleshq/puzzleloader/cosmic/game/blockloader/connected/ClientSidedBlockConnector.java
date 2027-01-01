@@ -1,5 +1,6 @@
 package dev.puzzleshq.puzzleloader.cosmic.game.blockloader.connected;
 
+import dev.puzzleshq.annotation.Internal;
 import finalforeach.cosmicreach.blocks.Block;
 import finalforeach.cosmicreach.blocks.BlockState;
 import finalforeach.cosmicreach.rendering.IMeshData;
@@ -9,6 +10,7 @@ import finalforeach.cosmicreach.world.Zone;
 import java.util.HashMap;
 import java.util.Map;
 
+@Internal
 public class ClientSidedBlockConnector implements ISidedBlockConnector {
 
     static final Map<BlockState, ConnectorFunction> CONNECTION_FUNCTIONS = new HashMap<>();

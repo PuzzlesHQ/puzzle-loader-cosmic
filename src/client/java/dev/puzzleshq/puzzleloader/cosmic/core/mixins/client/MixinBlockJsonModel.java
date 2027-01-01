@@ -2,7 +2,6 @@ package dev.puzzleshq.puzzleloader.cosmic.core.mixins.client;
 
 import com.badlogic.gdx.utils.OrderedMap;
 import com.llamalad7.mixinextras.sugar.Local;
-import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ClientBlockModelLoader;
 import dev.puzzleshq.puzzleloader.cosmic.game.blockloader.loading.ISidedBlockModelLoader;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModelJson;
 import finalforeach.cosmicreach.rendering.blockmodels.BlockModelJsonTexture;
@@ -115,14 +114,31 @@ public class MixinBlockJsonModel {
             CallbackInfoReturnable<BlockModelJson> cir,
             @Local(name = "b") BlockModelJson b
     ) {
-        ((ClientBlockModelLoader) ISidedBlockModelLoader.getInstance())
-                .modelCache.put(new ISidedBlockModelLoader.ModelKey(
-                        modelName,
-                        (int) rotation[0],
-                        (int) rotation[1],
-                        (int) rotation[2],
-                        rotateTopBottom
-                ), b);
+        ISidedBlockModelLoader.ModelKey key = new ISidedBlockModelLoader.ModelKey(
+                modelName,
+                (int) rotation[0],
+                (int) rotation[1],
+                (int) rotation[2],
+                rotateTopBottom
+        );
+        ISidedBlockModelLoader.getInstance().setModelByKey(key, b);
+    }
+
+    @Inject(method = "getInstanceFromParent", at = @At("RETURN"), cancellable = true)
+    private static void getInstanceFromParentReturn(
+            String modelName, String parentModelName,
+            OrderedMap<String, BlockModelJsonTexture> parentTextures,
+            float[] rotation, boolean rotateTopBottom,
+            CallbackInfoReturnable<BlockModelJson> cir
+    ) {
+        ISidedBlockModelLoader.ModelKey key = new ISidedBlockModelLoader.ModelKey(
+                modelName,
+                (int) rotation[0],
+                (int) rotation[1],
+                (int) rotation[2],
+                rotateTopBottom
+        );
+        cir.setReturnValue((BlockModelJson) ISidedBlockModelLoader.getInstance().getByKey(key));
     }
 
 }
